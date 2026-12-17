@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbital Almanac</title>
+<link rel="canonical" href="https://mr-doneright.github.io/orbital-almanac/">
+<meta name="theme-color" content="#081321">
+<meta name="description" content="Compare the 13-month International Fixed Calendar with Gregorian and Hebrew dates. Explore biblical festivals and follow Earth around the Sun.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orbital Almanac · One orbit, two calendars">
+<meta property="og:description" content="Compare the 13-month International Fixed Calendar with Gregorian and Hebrew dates. Explore biblical festivals and follow Earth around the Sun.">
+<meta property="og:url" content="https://mr-doneright.github.io/orbital-almanac/">
+<meta property="og:image" content="https://mr-doneright.github.io/orbital-almanac/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gold and blue month rings around Earth’s orbit">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f3f3ed;background:#081321;font:15px/1.5 "Segoe UI",sans-serif;--gold:#f3cd85;--blue:#92cfee;--line:#2a3b50;--mute:#a8b8cb;color-scheme:dark}
+main{max-width:1250px;margin:auto;padding:0 4% 60px}header,.row,.nav,.key,.playbar{display:flex;align-items:center;gap:12px}header,.row,.nav{justify-content:space-between}header{padding:19px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font:24px Georgia}.brand svg{width:38px;color:var(--gold)}
+button,input,select{font:inherit;color:inherit;cursor:pointer;background:#122235;border:1px solid #35485f;border-radius:8px;padding:8px 13px}button:hover,select:hover{background:#223954;border-color:var(--gold)}:focus-visible{outline:3px solid white;outline-offset:2px}button{font-weight:500}a{color:var(--blue)}.intro{padding:29px 0 23px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 44px/1.18 Georgia}h2{font-size:30px}h3{font-size:22px}.muted,p,small{color:var(--mute)}.intro p{margin-top:6px}.nav{gap:6px}.nav button{font:23px/1 Georgia;width:38px;padding:7px 0}.nav select{padding:7px 8px}#today{font:14px "Segoe UI";width:auto;padding:9px 14px;margin-left:5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:#101f31;border:1px solid var(--line);border-radius:18px;min-width:0;overflow:hidden}.sky{background:radial-gradient(ellipse at 50% 47%,#173149,#091728 66%);display:flex;flex-direction:column;justify-content:space-between;padding:21px 22px 18px}.key{justify-content:center;font-size:13px;gap:20px}.fixed,.gold{color:var(--gold)}.civil{color:var(--blue)}.key span:before{content:"";display:inline-block;background:currentColor;width:18px;height:3px;vertical-align:middle;margin-right:7px}
+#orbit{width:100%;max-height:505px;display:block;overflow:visible;user-select:none}#orbit text{font:600 12px "Segoe UI";letter-spacing:1px;pointer-events:none}#orbit .segment{cursor:pointer}#orbit .segment:hover{opacity:.64}.playbar{font-size:13px;color:var(--mute);white-space:nowrap}.playbar input{width:100%;min-width:0;padding:0;accent-color:var(--gold)}#play{border-radius:50%;color:var(--gold);flex:none;width:39px;height:39px;padding:0}
+.cal{padding:23px;display:flex;flex-direction:column;gap:17px}.tabs{display:flex;background:#081524;border-radius:10px;padding:4px}.tabs button{flex:1;background:none;border:0;color:var(--mute);font-size:14px;padding:9px 3px}.tabs [aria-pressed=true]{background:#283b50;color:var(--gold)}#greg[aria-pressed=true]{color:var(--blue)}
+#month{font:normal 29px Georgia;background:transparent;border:0;padding:0 4px 0 0;max-width:100%}option{background:#112135;font:16px "Segoe UI"}#span{font-size:13px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.grid b{text-align:center;color:var(--mute);font-size:11px;letter-spacing:1px;padding:3px 0 6px}.day{position:relative;padding:7px 0;min-height:59px;font-size:18px;background:#172a3e;border-color:transparent;line-height:1.35;color:var(--gold)}.day small{display:block;color:var(--blue);font-size:12px}.reverse .day{color:var(--blue)}.reverse .day small{color:var(--gold)}.day.active{background:var(--gold);color:#142336}.reverse .day.active{background:var(--blue)}.day.active small{color:#253850}.mark:after,.diamond{content:"";width:7px;height:7px;background:#f9a582;transform:rotate(45deg);display:inline-block}.mark:after{position:absolute;right:6px;top:7px}.active.mark:after{background:#903c1c}.diamond{margin:0 7px 1px 2px}.legend{font-size:12px;color:var(--mute);flex-wrap:wrap}.legend a{color:inherit;text-decoration:none}.readout{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.readout .row{gap:5px;flex-wrap:wrap}.readout strong{font:21px Georgia}.readout p{font-size:14px;margin-top:7px}.event{color:#ffb998}.extra{grid-column:1/-1;min-height:0;font-size:15px}.extra small{display:inline;margin-left:10px}
+section{margin-top:34px}section>p{margin:8px 0 18px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:13px 19px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--mute);font-weight:600}td button{padding:0;background:none;border:none;text-align:left}td button:hover{color:var(--gold);background:none;text-decoration:underline}tr.chosen{background:#23374a}td small{display:block}details{padding:16px 20px;margin-top:16px}summary{cursor:pointer;color:var(--gold)}details p{margin-top:12px}#jump{font-size:14px;max-width:152px}.facts{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}.facts div{padding:0 22px}.facts div+div{border-left:1px solid var(--line)}.facts strong{display:block;font:21px Georgia;margin:5px 0}.facts p{font-size:14px}
+@media(max-width:950px){.duo{grid-template-columns:1fr}.cal{grid-row:1}main{max-width:680px}.intro{padding:20px 0}h1{font-size:36px}.facts{grid-template-columns:1fr;gap:18px}.facts div+div{border:0}.intro .nav{width:100%;justify-content:flex-start}#jump{margin-left:auto}}
+@media(max-width:530px){.brand{font-size:19px;gap:6px}.brand svg{width:29px}header button{font-size:12px;padding:8px}.cal,.sky{padding:14px}.cal{gap:13px}.grid{gap:3px}.day{font-size:16px;min-height:53px}.day small{font-size:10px}.mark:after{width:5px;height:5px;right:3px;top:4px}.key{gap:9px;font-size:11px}.readout strong{font-size:18px}.intro .nav{gap:3px;flex-wrap:wrap}#jump{max-width:134px;padding:8px 3px}.nav button{width:31px}#today{padding:9px 7px;margin:0}.legend{gap:5px}.table table,.table tbody{display:block}.table thead{display:none}.table tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:13px;border-bottom:1px solid var(--line)}td{padding:0;border:0;font-size:14px}td:first-child{width:100%;font-size:17px}td:last-child{width:100%;font-size:13px}h1{font-size:32px}}
+
+.sharebar{display:flex;gap:8px;align-items:center}#share{background:var(--gold);color:#102033;border-color:var(--gold);font-weight:600}#share svg{width:16px;vertical-align:-3px;margin-right:6px}#share:hover{background:#ffe1a9}#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff1cf;color:#102033;padding:10px 20px;border-radius:10px;z-index:5}#notice:empty{display:none}#manual{width:100%;margin-top:12px}button,select{touch-action:manipulation}
+@media(max-width:680px){header{flex-wrap:wrap;gap:10px;padding:12px 0}.sharebar{width:100%;justify-content:space-between}.sharebar button{font-size:13px;min-height:41px}.intro{padding-top:14px}.intro p{font-size:14px}.nav button{min-width:34px}.tabs button{min-height:42px}#jump{min-width:0;flex:1}.readout{min-height:105px}.playbar input{height:44px}}
+@media(max-width:365px){.sharebar{gap:4px}.sharebar button{font-size:12px;padding:6px}#share svg{display:none}}
+</style>
+<main><header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="11"/><path d="M20 0V40M0 20H40M6 6L34 34M6 34L34 6"/><circle cx="20" cy="20" r="5" fill="currentColor"/><circle cx="31.3" cy="8.7" r="3" fill="#081321"/></svg>Orbital Almanac</div><div class="sharebar"><button id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V2M6 8l6-6 6 6M4 12v9h16v-9"/></svg>Share</button><button id="copy">Copy link</button><button onclick="sources.open=true;sources.scrollIntoView()">Sources &amp; method ↓</button></div></header><div id="notice" role="status"></div><input hidden id="manual" aria-label="Calendar link" readonly>
+<div class="intro row"><div><h1>One orbit, two calendars</h1><p>Choose a day to compare its dates and Earth’s position around the Sun.</p></div><div class="nav"><button id="back" aria-label="Previous year">‹</button><select id="year" aria-label="Year"></select><button id="next" aria-label="Next year">›</button><button id="today">Today</button><input id="jump" type="date" min="1900-01-01" max="2100-12-31" aria-label="Jump to Gregorian date"></div></div>
+<div class="duo"><div class="panel sky"><div class="key"><span class="fixed">13 months · Fixed</span><span class="civil">12 months · Gregorian</span></div>
+<svg id="orbit" viewBox="-254 -254 508 508" aria-label="Outer gold ring shows International Fixed months, inner blue ring shows Gregorian months. Select any ring segment to jump to a date."></svg>
+<div class="playbar"><button id="play" aria-label="Play orbit">▶</button><input id="slider" type="range" min="0" aria-label="Day of year"><span id="count"></span></div></div>
+<div class="panel cal"><div class="tabs"><button id="ifc">International Fixed</button><button id="greg">Gregorian</button></div>
+<div class="row"><div><select id="month" aria-label="Month"></select><p id="span"></p></div><div class="nav"><button id="prevM" aria-label="Previous month">‹</button><button id="nextM" aria-label="Next month">›</button></div></div>
+<div class="grid" id="grid"></div><div class="legend row"><a href="#dates"><i class="diamond"></i>Biblical dates ↓</a><span id="hint"></span></div>
+<div class="readout" id="reading" aria-live="polite"></div></div></div>
+<div class="panel facts"><div><small>SEASONAL YEAR</small><strong>≈ 365.2422 days</strong><p id="sun"></p></div><div class="fixed"><small>INTERNATIONAL FIXED</small><strong>13 × 28 = 364 days</strong><p id="extras"></p></div><div class="civil"><small>GREGORIAN</small><strong>28–31 days per month</strong><p id="length"></p></div></div>
+<section id="dates"><h2>Biblical dates <span id="dateyear" class="gold"></span></h2><p>Selected festivals and events mapped by their Hebrew dates. Select a name to see it on the orbit. Hebrew days begin at sunset the evening before the daytime date shown.</p><div class="panel table"><table><thead><tr><th>Festival or event</th><th>Hebrew</th><th class="fixed">International Fixed</th><th class="civil">Gregorian</th><th>Scripture ↗</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<details class="panel" id="sources"><summary>Sources &amp; method</summary>
+<p>The <a href="https://en.wikipedia.org/wiki/International_Fixed_Calendar">International Fixed Calendar</a> is a modern proposal by Moses Cotsworth. It retains the English month names and inserts Sol between June and July. See also the <a href="https://www.calvin.edu/library/database/crcnasynod/1930acts_et.pdf#page=39">1930 description</a>. No ancient biblical set of thirteen 28-day month names was verified. The <a href="https://era.ed.ac.uk/items/71826e37-22f0-490d-8722-b62b7e7b7150/full">Qumran 364-day calendar</a> has four quarters of 30, 30 and 31 days.</p>
+<p>Both displayed years start on Gregorian January 1. Fixed months start on Sunday. Year Day follows December 28 and Leap Day follows June 28 in Gregorian leap years. Both sit outside the weekly cycle. Without extra days, 364 days fall about 1.2422 days short of a seasonal year. Both displayed systems average 365.2425 days over 400 years. <a href="https://aa.usno.navy.mil/faq/leap_years">US Naval Observatory · year lengths</a></p>
+<p>Each table entry links to its passage. Month numbers are counted from Nisan. Modern Hebrew dates use the browser’s Hebrew calendar, with 29- or 30-day months and an extra Adar in leap years. These are annual comparisons, not recovered historical timestamps. Purim uses the last Adar. The Feast of Weeks uses the traditional 6 Sivan observance. Leviticus gives a count of fifty days. Compare <a id="hebLink">Hebcal’s holiday dates</a>. The Passover sacrifice at twilight on 14 Nisan is listed separately from the festival beginning on 15 Nisan.</p>
+<p>The radial line connects one physical position to both dates. The diagram runs clockwise from January 1. Month boundaries use approximate apparent solar longitude at 00:00 UTC, with the Earth marker at 12:00 UTC. The four divisions mark equinoxes and solstices. Distances and body sizes are illustrative. <a href="https://aa.usno.navy.mil/faq/sun_approx">US Naval Observatory · solar coordinates</a></p></details></main>
+<script>
+const $=id=>document.getElementById(id), G='January February March April May June July August September October November December'.split(' '),F=G.slice();F.splice(6,0,'Sol')
+const D=86400000,start=y=>Date.UTC(y,0,1),fmt=new Intl.DateTimeFormat('en-US-u-ca-hebrew',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})
+const events=[
+['Nisan',1,1,'Tabernacle erected','Exodus 40:17'],['Nisan',10,10,'Passover lamb selected','Exodus 12:3–6'],['Nisan',14,14,'Passover at twilight','Leviticus 23:5'],['Nisan',15,21,'Unleavened Bread','Leviticus 23:6–8'],['Iyar',14,14,'Second Passover','Numbers 9:10–11'],['Sivan',6,6,'Feast of Weeks','Leviticus 23:15–21','Traditional date'],['Tishri',1,1,'Feast of Trumpets','Leviticus 23:24'],['Tishri',10,10,'Day of Atonement','Leviticus 23:27'],['Tishri',15,21,'Feast of Booths','Leviticus 23:34–36'],['Tishri',22,22,'Eighth-day assembly','Leviticus 23:36'],['Adar',14,14,'Purim','Esther 9:17–22'],['Adar',15,15,'Shushan Purim','Esther 9:18–19']]
+let y,d,days,leap,rev=false,timer,rows,cache=''
+const short=(m,n)=>m.slice(0,3)+' '+n,link=r=>'<a target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?search='+encodeURIComponent(r.replace('–','-'))+'&version=KJV">'+r+'</a>'
+function solar(i){let t=(start(y)-start(2000))/D+i-.5,g=(357.529+.98560028*t)*Math.PI/180;return 280.459+.98564736*t+1.915*Math.sin(g)+.020*Math.sin(2*g)}
+function setup(v){
+y=v;let n=(start(y+1)-start(y))/D;leap=n===366;rows=[];cache=''
+days=Array.from({length:n},(_,i)=>{
+let t=new Date(start(y)+D*i),g=t.getUTCMonth(),a=t.getUTCDate(),j=i-(leap&&i>168?1:0),f=Math.min(12,Math.floor(j/28)),b=j%28+1,x=i===n-1?'Year Day':leap&&i===168?'Leap Day':''
+if(x)f=i===168?5:12
+let h=Object.fromEntries(fmt.formatToParts(t).map(p=>[p.type,p.value])),m=h.month.replace('Tishrei','Tishri'),e=events.find(([name,l,r])=>(m===name||m==='Adar II'&&name==='Adar')&&+h.day>=l&&+h.day<=r)
+if(e&&+h.day===e[1])rows.push({i,end:i+e[2]-e[1],e,m})
+return {t,g,a,f,b,x,e,h:h.day+' '+h.month+' '+h.year,gs:short(G[g],a),fs:x||short(F[f],b)}})
+$('list').innerHTML=rows.map(({i,end,e,m})=>{let range=k=>days[i][k]+(i===end?'':' – '+days[end][k]);return '<tr><td><button onclick="go('+i+');document.querySelector(\'.duo\').scrollIntoView()">'+e[3]+'</button><small>'+(e[5]||'')+'</small></td><td>'+e[1]+(i===end?'':'–'+e[2])+' '+m+'</td><td class="fixed">'+range('fs')+'</td><td class="civil">'+range('gs')+'</td><td>'+link(e[4])+'</td></tr>'}).join('')
+$('year').value=y;$('dateyear').textContent=y;$('hebLink').href='https://www.hebcal.com/holidays/'+y;$('slider').max=n-1;$('extras').textContent='364 + Year Day'+(leap?' + Leap Day':'')+' = '+n+' days in '+y+'.';$('length').textContent=n+' days in '+y+' · February has '+(leap?29:28)+' days.';$('back').disabled=y===1900;$('next').disabled=y===2100
+draw()}
+const rad=Math.PI/180,pt=(a,r)=>[r*Math.sin(a*rad),-r*Math.cos(a*rad)].join(','),angle=i=>solar(i)-solar(0)
+function draw(){
+let s='<defs><radialGradient id="halo"><stop stop-color="#ffc44e" stop-opacity=".63"/><stop offset=".45" stop-color="#ff9f23" stop-opacity=".17"/><stop offset="1" stop-color="#ff901c" stop-opacity="0"/></radialGradient><radialGradient id="fire" cx=".36" cy=".3" r=".7"><stop stop-color="#fffbd3"/><stop offset=".7" stop-color="#ffcf67"/><stop offset="1" stop-color="#ef8c23"/></radialGradient><radialGradient id="water" cx=".5" cy="1" r=".87"><stop stop-color="#b0fcff"/><stop offset=".62" stop-color="#328ac3"/><stop offset="1" stop-color="#0c2348"/></radialGradient></defs>'
+let seed=41,rand=()=> (seed=seed*16807%2147483647)/2147483647
+for(let i=0;i<630;i++)s+='<circle cx="'+(rand()*508-254)+'" cy="'+(rand()*508-254)+'" r="'+(.2+rand()*.86)+'" fill="white" opacity="'+(.1+rand()*.55)+'"/>'
+for(let [k,names,r,c] of [['f',F,219,'#f3cd85'],['g',G,179,'#92cfee']]){
+let last=0
+for(let i=1;i<=days.length;i++){
+if(i<days.length&&days[i][k]===days[last][k]&&!(k==='f'&&days[i].x))continue
+let a=angle(last),b=i===days.length?360:angle(i),mid=(a+b)/2,x=k==='f'&&days[last].x
+s+='<g class="segment"><title>'+(x||names[days[last][k]])+'</title><path d="M'+pt(a,r)+' A'+r+' '+r+' 0 0 1 '+pt(b,r)+'" fill="none" stroke="'+(x?'#fff8df':c)+'" stroke-opacity="'+(x?1:.115)+'" stroke-width="36"/><path d="M'+pt(a,r-18)+' L'+pt(a,r+18)+' M'+pt(a,r+18)+' A'+(r+18)+' '+(r+18)+' 0 0 1 '+pt(b,r+18)+'" stroke="'+c+'" stroke-opacity=".55" fill="none"/>'
+if(!x)s+='<text text-anchor="middle" fill="'+c+'" transform="rotate('+mid+') translate(0 -'+r+') rotate('+(mid>90&&mid<270?180:0)+')" y="4">'+names[days[last][k]].slice(0,3).toUpperCase()+'</text>'
+s+='</g>';last=i}}
+for(let i=0;i<days.length;i++)s+='<path d="M'+pt(angle(i),240)+'L'+pt(angle(i),i%7?243:248)+'" stroke="#dac18d" opacity=".55"/>'
+s+='<circle r="137" stroke="#9bb5cd" stroke-width="1.2" fill="none"/>'
+;['MAR','JUN','SEP','DEC'].forEach((name,i)=>{let a=((i*90-solar(0))%360+360)%360;s+='<g transform="rotate('+a+')"><path d="M0 -55V-137" stroke="#adc3db" stroke-dasharray="2 5" opacity=".5"/><circle cy="-137" r="3.6" fill="#f7ebcd"/><g transform="translate(0 -94) rotate('+(-a)+')"><text text-anchor="middle" fill="#d6e3ed" style="font-size:10px">'+name+'<tspan x="0" dy="13" style="font-size:9px;letter-spacing:.3px">'+(i%2?'Solstice':'Equinox')+'</tspan></text></g></g>'})
+s+='<circle r="85" fill="url(#halo)"/><circle r="32" fill="url(#fire)"/>'
+for(let a=0;a<360;a+=3)s+='<path d="M0 -33V-'+(34+rand()*8)+'" transform="rotate('+a+')" stroke="#ffc052" opacity=".6"/>'
+$('orbit').innerHTML=s+'<g id="earth"><path d="M0 -137V-247" stroke="#fff" stroke-width="2"/><circle cy="-246" r="4" fill="#fff"/><circle cy="-137" r="17" stroke="#bdefff" fill="#337dd5" fill-opacity=".2" stroke-opacity=".44"/><circle cy="-137" r="12" fill="url(#water)" stroke="#aae6fa"/><path d="M-10 -140L-5 -144L2 -141L-2 -137L2 -134L-3 -127L-5 -135Z M6 -142L11 -139L8 -133L4 -136Z" fill="#88cba3"/></g>'}
+function render(){
+let z=days[d],k=rev?'g':'f',m=z[k],names=rev?G:F,from=days.findIndex(t=>t[k]===m),to=days.length-1-days.slice().reverse().findIndex(t=>t[k]===m),other=rev?'fs':'gs'
+if(cache!==k+m){cache=k+m;$('month').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('month').selectedIndex=m
+$('span').textContent=days[from][other]+' – '+days[to][other]
+$('grid').className='grid'+(rev?' reverse':'')
+let html='SUN MON TUE WED THU FRI SAT'.split(' ').map(w=>'<b>'+w+'</b>').join('')+(rev?'<i></i>'.repeat(days[from].t.getUTCDay()):'')
+for(let i=from;i<=to;i++){let t=days[i];html+='<button class="day '+(t.e?'mark ':'')+(!rev&&t.x?'extra':'')+'" data-i="'+i+'" title="'+t.h+(t.e?' · '+t.e[3]:'')+'">'+(rev?t.a:t.x||t.b)+'<small>'+t[other]+'</small></button>'}
+$('grid').innerHTML=html;$('hint').textContent='Small dates · '+(rev?'International Fixed':'Gregorian')
+$('ifc').setAttribute('aria-pressed',!rev);$('greg').setAttribute('aria-pressed',rev)
+$('prevM').disabled=y===1900&&m===0;$('nextM').disabled=y===2100&&m===names.length-1}
+for(let el of $('grid').querySelectorAll('button')){let on=+el.dataset.i===d;el.classList.toggle('active',on);el.setAttribute('aria-pressed',on)}
+$('jump').value=z.t.toISOString().slice(0,10);$('slider').value=d;$('count').textContent='Day '+(d+1)+' / '+days.length
+$('earth').setAttribute('transform','rotate('+angle(d+.5)+')')
+$('sun').textContent='Solar longitude ≈ '+((solar(d+.5)%360+360)%360).toFixed(1)+'° at noon UTC.'
+$('reading').innerHTML='<div class="row"><strong class="fixed">'+(z.x||F[z.f]+' '+z.b)+'</strong><span>↔</span><strong class="civil">'+z.t.toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',timeZone:'UTC'})+'</strong></div><p>Hebrew · '+z.h+'</p>'+(z.e?'<p class="event"><i class="diamond"></i>'+z.e[3]+' · '+link(z.e[4])+'</p>':'')
+rows.forEach((r,i)=>$('list').children[i].classList.toggle('chosen',r.i<=d&&d<=r.end))}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play orbit')}
+function go(i){stop();d=i;render()}
+function date(t){let v=t.getUTCFullYear();if(!v||v<1900||v>2100)return;if(v!==y)setup(v);go((+t-start(y))/D)}
+function change(v){let {g,a}=days[d];date(new Date(Date.UTC(v,g,Math.min(a,new Date(Date.UTC(v,g+1,0)).getUTCDate()))))}
+function move(m){let n=rev?12:13;if(m<0||m>=n){setup(y+(m<0?-1:1));m=(m+n)%n}go(days.findIndex(t=>t[rev?'g':'f']===m))}
+for(let i=1900;i<=2100;i++)$('year').add(new Option(i,i))
+$('year').onchange=e=>change(+e.target.value);$('back').onclick=()=>change(y-1);$('next').onclick=()=>change(y+1)
+$('today').onclick=()=>{let t=new Date();date(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())))}
+$('jump').onchange=e=>{if(e.target.valueAsDate)date(e.target.valueAsDate)}
+$('month').onchange=e=>move(e.target.selectedIndex);$('prevM').onclick=()=>move($('month').selectedIndex-1);$('nextM').onclick=()=>move($('month').selectedIndex+1)
+$('ifc').onclick=()=>{rev=false;go(d)};$('greg').onclick=()=>{rev=true;go(d)}
+$('grid').onclick=e=>{let b=e.target.closest('button');if(b)go(+b.dataset.i)}
+$('slider').oninput=e=>go(+e.target.value)
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause orbit');timer=setInterval(()=>{d=(d+1)%days.length;render()},110)}
+$('orbit').onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('orbit').getScreenCTM().inverse());if(Math.hypot(p.x,p.y)<130)return;let a=(Math.atan2(p.x,-p.y)/rad+360)%360,i=days.findIndex((_,j)=>angle(j+1)>a);go(i<0?days.length-1:i)}
+setup(new Date().getFullYear());go(rows.find(r=>r.e[0]==='Nisan'&&r.e[1]===14).i)
+document.querySelectorAll('details a').forEach(a=>{a.target='_blank';a.rel='noopener'})
+
+let noticeTimer
+function notify(msg){clearTimeout(noticeTimer);$('notice').textContent=msg;noticeTimer=setTimeout(()=>$('notice').textContent='',2800)}
+async function copyLink(){
+try{await navigator.clipboard.writeText(location.href);notify('Calendar link copied')}
+catch(e){$('manual').hidden=false;$('manual').value=location.href;$('manual').select();notify('Select and copy the link above')}}
+$('copy').onclick=copyLink
+$('share').onclick=async()=>{if(!navigator.share)return copyLink();try{await navigator.share({title:'Orbital Almanac',url:location.href})}catch(e){if(e.name!=='AbortError')copyLink()}}
+</script></html>
+
