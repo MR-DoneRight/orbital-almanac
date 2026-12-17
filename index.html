@@ -11,24 +11,46 @@
 <meta property="og:image:alt" content="Gold and blue month rings around Earth’s orbit">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f3f3ed;background:#081321;font:15px/1.5 "Segoe UI",sans-serif;--gold:#f3cd85;--blue:#92cfee;--line:#2a3b50;--mute:#a8b8cb;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:#f3f3ed;background:#081321;font:15px/1.5 "Segoe UI",Arial,sans-serif;--gold:#f3cd85;--blue:#92cfee;--line:#2a3b50;--mute:#a8b8cb;color-scheme:dark}
 main{max-width:1250px;margin:auto;padding:0 4% 60px}header,.row,.nav,.key,.playbar{display:flex;align-items:center;gap:12px}header,.row,.nav{justify-content:space-between}header{padding:19px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font:24px Georgia}.brand svg{width:38px;color:var(--gold)}
-button,input,select{font:inherit;color:inherit;cursor:pointer;background:#122235;border:1px solid #35485f;border-radius:8px;padding:8px 13px}button:hover,select:hover{background:#223954;border-color:var(--gold)}:focus-visible{outline:3px solid white;outline-offset:2px}button{font-weight:500}a{color:var(--blue)}.intro{padding:29px 0 23px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 44px/1.18 Georgia}h2{font-size:30px}h3{font-size:22px}.muted,p,small{color:var(--mute)}.intro p{margin-top:6px}.nav{gap:6px}.nav button{font:23px/1 Georgia;width:38px;padding:7px 0}.nav select{padding:7px 8px}#today{font:14px "Segoe UI";width:auto;padding:9px 14px;margin-left:5px}
+button,input,select{font:inherit;color:inherit;cursor:pointer;background:#122235;border:1px solid #35485f;border-radius:8px;padding:8px 13px}button:hover,select:hover{background:#223954;border-color:var(--gold)}:focus-visible{outline:3px solid white;outline-offset:2px}button{font-weight:500}a{color:var(--blue)}.intro{padding:29px 0 23px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 44px/1.18 Georgia}h2{font-size:30px}h3{font-size:22px}.muted,p,small{color:var(--mute)}.intro p{margin-top:6px}.nav{gap:6px}.nav button{font:23px/1 Georgia,serif;width:38px;padding:7px 0}.nav select{padding:7px 8px}#today{font:14px "Segoe UI";width:auto;padding:9px 14px;margin-left:5px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:#101f31;border:1px solid var(--line);border-radius:18px;min-width:0;overflow:hidden}.sky{background:radial-gradient(ellipse at 50% 47%,#173149,#091728 66%);display:flex;flex-direction:column;justify-content:space-between;padding:21px 22px 18px}.key{justify-content:center;font-size:13px;gap:20px}.fixed,.gold{color:var(--gold)}.civil{color:var(--blue)}.key span:before{content:"";display:inline-block;background:currentColor;width:18px;height:3px;vertical-align:middle;margin-right:7px}
 #orbit{width:100%;max-height:505px;display:block;overflow:visible;user-select:none}#orbit text{font:600 12px "Segoe UI";letter-spacing:1px;pointer-events:none}#orbit .segment{cursor:pointer}#orbit .segment:hover{opacity:.64}.playbar{font-size:13px;color:var(--mute);white-space:nowrap}.playbar input{width:100%;min-width:0;padding:0;accent-color:var(--gold)}#play{border-radius:50%;color:var(--gold);flex:none;width:39px;height:39px;padding:0}
 .cal{padding:23px;display:flex;flex-direction:column;gap:17px}.tabs{display:flex;background:#081524;border-radius:10px;padding:4px}.tabs button{flex:1;background:none;border:0;color:var(--mute);font-size:14px;padding:9px 3px}.tabs [aria-pressed=true]{background:#283b50;color:var(--gold)}#greg[aria-pressed=true]{color:var(--blue)}
-#month{font:normal 29px Georgia;background:transparent;border:0;padding:0 4px 0 0;max-width:100%}option{background:#112135;font:16px "Segoe UI"}#span{font-size:13px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.grid b{text-align:center;color:var(--mute);font-size:11px;letter-spacing:1px;padding:3px 0 6px}.day{position:relative;padding:7px 0;min-height:59px;font-size:18px;background:#172a3e;border-color:transparent;line-height:1.35;color:var(--gold)}.day small{display:block;color:var(--blue);font-size:12px}.reverse .day{color:var(--blue)}.reverse .day small{color:var(--gold)}.day.active{background:var(--gold);color:#142336}.reverse .day.active{background:var(--blue)}.day.active small{color:#253850}.mark:after,.diamond{content:"";width:7px;height:7px;background:#f9a582;transform:rotate(45deg);display:inline-block}.mark:after{position:absolute;right:6px;top:7px}.active.mark:after{background:#903c1c}.diamond{margin:0 7px 1px 2px}.legend{font-size:12px;color:var(--mute);flex-wrap:wrap}.legend a{color:inherit;text-decoration:none}.readout{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.readout .row{gap:5px;flex-wrap:wrap}.readout strong{font:21px Georgia}.readout p{font-size:14px;margin-top:7px}.event{color:#ffb998}.extra{grid-column:1/-1;min-height:0;font-size:15px}.extra small{display:inline;margin-left:10px}
-section{margin-top:34px}section>p{margin:8px 0 18px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:13px 19px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--mute);font-weight:600}td button{padding:0;background:none;border:none;text-align:left}td button:hover{color:var(--gold);background:none;text-decoration:underline}tr.chosen{background:#23374a}td small{display:block}details{padding:16px 20px;margin-top:16px}summary{cursor:pointer;color:var(--gold)}details p{margin-top:12px}#jump{font-size:14px;max-width:152px}.facts{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}.facts div{padding:0 22px}.facts div+div{border-left:1px solid var(--line)}.facts strong{display:block;font:21px Georgia;margin:5px 0}.facts p{font-size:14px}
+#month{font:normal 29px Georgia,serif;background:transparent;border:0;padding:0 4px 0 0;max-width:100%}option{background:#112135;font:16px "Segoe UI"}#span{font-size:13px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.grid b{text-align:center;color:var(--mute);font-size:11px;letter-spacing:1px;padding:3px 0 6px}.day{position:relative;padding:7px 0;min-height:59px;font-size:18px;background:#172a3e;border-color:transparent;line-height:1.35;color:var(--gold)}.day small{display:block;color:var(--blue);font-size:12px}.reverse .day{color:var(--blue)}.reverse .day small{color:var(--gold)}.day.active{background:var(--gold);color:#142336}.reverse .day.active{background:var(--blue)}.day.active small{color:#253850}.mark:after,.diamond{content:"";width:7px;height:7px;background:#f9a582;transform:rotate(45deg);display:inline-block}.mark:after{position:absolute;right:6px;top:7px}.active.mark:after{background:#903c1c}.diamond{margin:0 7px 1px 2px}.legend{font-size:12px;color:var(--mute);flex-wrap:wrap}.legend a{color:inherit;text-decoration:none}.readout{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.readout .row{gap:5px;flex-wrap:wrap}.readout strong{font:21px Georgia}.readout p{font-size:14px;margin-top:7px}.event{color:#ffb998}.extra{grid-column:1/-1;min-height:0;font-size:15px}.extra small{display:inline;margin-left:10px}
+section{margin-top:34px}section>p{margin:8px 0 18px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:13px 19px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--mute);font-weight:600}td button{padding:0;background:none;border:none;text-align:left}td button:hover{color:var(--gold);background:none;text-decoration:underline}tr.chosen{background:#23374a}td small{display:block}details{padding:16px 20px;margin-top:16px}summary{cursor:pointer;color:var(--gold)}details p{margin-top:12px}#jump{font-size:14px;max-width:152px}.facts{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}.facts div{padding:0 22px}.facts div+div{border-left:1px solid var(--line)}.facts strong{display:block;font:21px Georgia,serif;margin:5px 0}.facts p{font-size:14px}
 @media(max-width:950px){.duo{grid-template-columns:1fr}.cal{grid-row:1}main{max-width:680px}.intro{padding:20px 0}h1{font-size:36px}.facts{grid-template-columns:1fr;gap:18px}.facts div+div{border:0}.intro .nav{width:100%;justify-content:flex-start}#jump{margin-left:auto}}
 @media(max-width:530px){.brand{font-size:19px;gap:6px}.brand svg{width:29px}header button{font-size:12px;padding:8px}.cal,.sky{padding:14px}.cal{gap:13px}.grid{gap:3px}.day{font-size:16px;min-height:53px}.day small{font-size:10px}.mark:after{width:5px;height:5px;right:3px;top:4px}.key{gap:9px;font-size:11px}.readout strong{font-size:18px}.intro .nav{gap:3px;flex-wrap:wrap}#jump{max-width:134px;padding:8px 3px}.nav button{width:31px}#today{padding:9px 7px;margin:0}.legend{gap:5px}.table table,.table tbody{display:block}.table thead{display:none}.table tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:13px;border-bottom:1px solid var(--line)}td{padding:0;border:0;font-size:14px}td:first-child{width:100%;font-size:17px}td:last-child{width:100%;font-size:13px}h1{font-size:32px}}
 
 .sharebar{display:flex;gap:8px;align-items:center}#share{background:var(--gold);color:#102033;border-color:var(--gold);font-weight:600}#share svg{width:16px;vertical-align:-3px;margin-right:6px}#share:hover{background:#ffe1a9}#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff1cf;color:#102033;padding:10px 20px;border-radius:10px;z-index:5}#notice:empty{display:none}#manual{width:100%;margin-top:12px}button,select{touch-action:manipulation}
 @media(max-width:680px){header{flex-wrap:wrap;gap:10px;padding:12px 0}.sharebar{width:100%;justify-content:space-between}.sharebar button{font-size:13px;min-height:41px}.intro{padding-top:14px}.intro p{font-size:14px}.nav button{min-width:34px}.tabs button{min-height:42px}#jump{min-width:0;flex:1}.readout{min-height:105px}.playbar input{height:44px}}
 @media(max-width:365px){.sharebar{gap:4px}.sharebar button{font-size:12px;padding:6px}#share svg{display:none}}
+
+#yearbar{position:sticky;top:0;z-index:4;background:#081321fa;padding:10px 0 12px;border-bottom:1px solid var(--line);box-shadow:0 8px 12px #08132180}
+#yearbar nav{display:flex;gap:6px;align-items:center}
+#yearbar button{font-size:14px;padding:8px 13px}#yearbar button:last-child{margin-left:auto}
+#yearbar [aria-current=true]{background:#294057;border-color:#728ba2}
+#summary{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px}
+#summary strong{font:20px Georgia}#summary .event{font-size:14px}
+.yeargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+.yeargrid article{padding:13px}.yeargrid .grid{gap:3px}.yeargrid h3{margin:0 0 10px 2px;display:flex;align-items:center;justify-content:space-between}.yeargrid h3 small{font:12px "Segoe UI",Arial,sans-serif}
+.yeargrid .day{font-size:16px;padding:5px 0;min-height:48px}.yeargrid .day small{font-size:11px}.yeargrid .extra{min-height:38px}.yeargrid .mark:after{width:5px;height:5px;right:3px;top:4px}
+#annual section{margin:24px 0 36px}#annual section>p{margin-bottom:10px;font-size:14px}
+#annual section,.duo,#dates,.yeargrid .day{scroll-margin-top:var(--offset,150px)}
+#annual h2{font-size:27px}
+@media(max-width:1100px) and (min-width:951px){.yeargrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){.yeargrid{grid-template-columns:repeat(2,minmax(0,1fr))}.yeargrid article{padding:8px}.yeargrid .day small{font-size:10px}}
+@media(max-width:640px){.yeargrid{grid-template-columns:1fr}.yeargrid article{padding:12px}.yeargrid .day{min-height:52px}.yeargrid .day small{font-size:11px}#yearbar nav{gap:4px}#yearbar button{font-size:13px;padding:10px 3px;flex:auto}#summary{gap:3px 10px;font-size:13px}#summary strong{font-size:17px}#summary .event{font-size:12px}#annual h2{font-size:23px}.intro{padding-bottom:6px}#annual section{margin-top:14px}}
+@media(max-width:365px){#yearbar button{font-size:12px}.yeargrid article{padding:7px}.yeargrid .day small{font-size:10px}}
 </style>
 <main><header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="11"/><path d="M20 0V40M0 20H40M6 6L34 34M6 34L34 6"/><circle cx="20" cy="20" r="5" fill="currentColor"/><circle cx="31.3" cy="8.7" r="3" fill="#081321"/></svg>Orbital Almanac</div><div class="sharebar"><button id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V2M6 8l6-6 6 6M4 12v9h16v-9"/></svg>Share</button><button id="copy">Copy link</button><button onclick="sources.open=true;sources.scrollIntoView()">Sources &amp; method ↓</button></div></header><div id="notice" role="status"></div><input hidden id="manual" aria-label="Calendar link" readonly>
 <div class="intro row"><div><h1>One orbit, two calendars</h1><p>Choose a day to compare its dates and Earth’s position around the Sun.</p></div><div class="nav"><button id="back" aria-label="Previous year">‹</button><select id="year" aria-label="Year"></select><button id="next" aria-label="Next year">›</button><button id="today">Today</button><input id="jump" type="date" min="1900-01-01" max="2100-12-31" aria-label="Jump to Gregorian date"></div></div>
-<div class="duo"><div class="panel sky"><div class="key"><span class="fixed">13 months · Fixed</span><span class="civil">12 months · Gregorian</span></div>
+<div id="yearbar"><nav aria-label="Jump to calendar"><button class="fixed" data-to="fixedYear">13 months</button><button class="civil" data-to="civilYear">12 months</button><button data-to="detail">Orbit</button><button data-to="dates">Biblical dates</button><button data-to="top" aria-label="Back to year selection">↑</button></nav><div id="summary" aria-live="polite"></div></div>
+<div id="annual">
+<section id="fixedYear"><h2 class="fixed">International Fixed · <span></span></h2><p>Small dates · Gregorian &nbsp; <i class="diamond"></i>Biblical date</p><div class="yeargrid" id="fy"></div></section>
+<section id="civilYear"><h2 class="civil">Gregorian · <span></span></h2><p>Small dates · Fixed &nbsp; <i class="diamond"></i>Biblical date</p><div class="yeargrid reverse" id="gy"></div></section>
+</div>
+<div class="duo" id="detail"><div class="panel sky"><div class="key"><span class="fixed">13 months · Fixed</span><span class="civil">12 months · Gregorian</span></div>
 <svg id="orbit" viewBox="-254 -254 508 508" aria-label="Outer gold ring shows International Fixed months, inner blue ring shows Gregorian months. Select any ring segment to jump to a date."></svg>
 <div class="playbar"><button id="play" aria-label="Play orbit">▶</button><input id="slider" type="range" min="0" aria-label="Day of year"><span id="count"></span></div></div>
 <div class="panel cal"><div class="tabs"><button id="ifc">International Fixed</button><button id="greg">Gregorian</button></div>
@@ -60,7 +82,7 @@ if(e&&+h.day===e[1])rows.push({i,end:i+e[2]-e[1],e,m})
 return {t,g,a,f,b,x,e,h:h.day+' '+h.month+' '+h.year,gs:short(G[g],a),fs:x||short(F[f],b)}})
 $('list').innerHTML=rows.map(({i,end,e,m})=>{let range=k=>days[i][k]+(i===end?'':' – '+days[end][k]);return '<tr><td><button onclick="go('+i+');document.querySelector(\'.duo\').scrollIntoView()">'+e[3]+'</button><small>'+(e[5]||'')+'</small></td><td>'+e[1]+(i===end?'':'–'+e[2])+' '+m+'</td><td class="fixed">'+range('fs')+'</td><td class="civil">'+range('gs')+'</td><td>'+link(e[4])+'</td></tr>'}).join('')
 $('year').value=y;$('dateyear').textContent=y;$('hebLink').href='https://www.hebcal.com/holidays/'+y;$('slider').max=n-1;$('extras').textContent='364 + Year Day'+(leap?' + Leap Day':'')+' = '+n+' days in '+y+'.';$('length').textContent=n+' days in '+y+' · February has '+(leap?29:28)+' days.';$('back').disabled=y===1900;$('next').disabled=y===2100
-draw()}
+draw();buildYears()}
 const rad=Math.PI/180,pt=(a,r)=>[r*Math.sin(a*rad),-r*Math.cos(a*rad)].join(','),angle=i=>solar(i)-solar(0)
 function draw(){
 let s='<defs><radialGradient id="halo"><stop stop-color="#ffc44e" stop-opacity=".63"/><stop offset=".45" stop-color="#ff9f23" stop-opacity=".17"/><stop offset="1" stop-color="#ff901c" stop-opacity="0"/></radialGradient><radialGradient id="fire" cx=".36" cy=".3" r=".7"><stop stop-color="#fffbd3"/><stop offset=".7" stop-color="#ffcf67"/><stop offset="1" stop-color="#ef8c23"/></radialGradient><radialGradient id="water" cx=".5" cy="1" r=".87"><stop stop-color="#b0fcff"/><stop offset=".62" stop-color="#328ac3"/><stop offset="1" stop-color="#0c2348"/></radialGradient></defs>'
@@ -80,7 +102,7 @@ s+='<circle r="137" stroke="#9bb5cd" stroke-width="1.2" fill="none"/>'
 s+='<circle r="85" fill="url(#halo)"/><circle r="32" fill="url(#fire)"/>'
 for(let a=0;a<360;a+=3)s+='<path d="M0 -33V-'+(34+rand()*8)+'" transform="rotate('+a+')" stroke="#ffc052" opacity=".6"/>'
 $('orbit').innerHTML=s+'<g id="earth"><path d="M0 -137V-247" stroke="#fff" stroke-width="2"/><circle cy="-246" r="4" fill="#fff"/><circle cy="-137" r="17" stroke="#bdefff" fill="#337dd5" fill-opacity=".2" stroke-opacity=".44"/><circle cy="-137" r="12" fill="url(#water)" stroke="#aae6fa"/><path d="M-10 -140L-5 -144L2 -141L-2 -137L2 -134L-3 -127L-5 -135Z M6 -142L11 -139L8 -133L4 -136Z" fill="#88cba3"/></g>'}
-function render(){
+function render(){updateYears();
 let z=days[d],k=rev?'g':'f',m=z[k],names=rev?G:F,from=days.findIndex(t=>t[k]===m),to=days.length-1-days.slice().reverse().findIndex(t=>t[k]===m),other=rev?'fs':'gs'
 if(cache!==k+m){cache=k+m;$('month').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('month').selectedIndex=m
 $('span').textContent=days[from][other]+' – '+days[to][other]
@@ -121,5 +143,37 @@ try{await navigator.clipboard.writeText(location.href);notify('Calendar link cop
 catch(e){$('manual').hidden=false;$('manual').value=location.href;$('manual').select();notify('Select and copy the link above')}}
 $('copy').onclick=copyLink
 $('share').onclick=async()=>{if(!navigator.share)return copyLink();try{await navigator.share({title:'Orbital Almanac',url:location.href})}catch(e){if(e.name!=='AbortError')copyLink()}}
+
+function buildYears(){
+ for(let [key,names,id] of [['f',F,'fy'],['g',G,'gy']]){
+ let civil=key==='g'
+ $(id).parentNode.querySelector('h2 span').textContent=y
+ $(id).innerHTML=names.map((name,m)=>{
+ let first=days.findIndex(z=>z[key]===m),cells='',last=first
+ for(let i=first;i<days.length&&days[i][key]===m;i++){
+ let z=days[i],big=civil?z.a:z.x||z.b,small=civil?z.fs:z.gs,desc=(z.x||F[z.f]+' '+z.b)+' Fixed, '+G[z.g]+' '+z.a+' '+y+', '+z.h+(z.e?', '+z.e[3]:'')
+ last=i
+ cells+='<button id="'+id+i+'" class="day '+(z.e?'mark ':'')+(!civil&&z.x?'extra':'')+'" data-index="'+i+'" title="'+desc+'" aria-label="'+desc+'" aria-pressed="false">'+big+'<small>'+small+'</small></button>'
+ }
+ let other=civil?'fs':'gs'
+ return '<article class="panel"><h3 class="'+(civil?'civil':'fixed')+'">'+name+'<small>'+days[first][other]+' – '+days[last][other]+'</small></h3><div class="grid">'+
+ 'SUN MON TUE WED THU FRI SAT'.split(' ').map(w=>'<b>'+w+'</b>').join('')+(civil?'<i></i>'.repeat(days[first].t.getUTCDay()):'')+cells+'</div></article>'
+ }).join('')
+ }
+}
+function updateYears(){
+ let z=days[d]
+ document.querySelectorAll('#annual .active').forEach(n=>{n.classList.remove('active');n.setAttribute('aria-pressed','false')})
+ for(let id of ['fy','gy']){let el=$(id+d);el.classList.add('active');el.setAttribute('aria-pressed','true')}
+ $('summary').innerHTML='<strong class="fixed">'+(z.x||z.fs)+'</strong> ↔ <strong class="civil">'+z.gs+', '+y+'</strong><span>'+z.h+'</span>'+(z.e?'<span class="event"><i class="diamond"></i>'+z.e[3]+' · '+link(z.e[4])+'</span>':'')
+}
+$('annual').onclick=e=>{let b=e.target.closest('button');if(!b)return;rev=b.id.startsWith('gy');go(+b.dataset.index)}
+$('yearbar').querySelector('nav').onclick=e=>{let id=e.target.dataset.to;if(!id)return;if(id==='top')return window.scrollTo(0,0);$(id).scrollIntoView()}
+new ResizeObserver(()=>document.documentElement.style.setProperty('--offset',($('yearbar').offsetHeight+10)+'px')).observe($('yearbar'))
+function highlight(){let current='fixedYear';for(let id of ['civilYear','detail','dates'])if($(id).getBoundingClientRect().top<=$('yearbar').offsetHeight+36)current=id
+for(let b of document.querySelectorAll('[data-to]'))b.setAttribute('aria-current',b.dataset.to===current)}
+window.addEventListener('scroll',highlight,{passive:true});highlight()
+for(let id of ['today','jump'])$(id).addEventListener(id==='today'?'click':'change',()=>{if(id==='jump'&&!$('jump').valueAsDate)return;$( (rev?'gy':'fy')+d ).scrollIntoView({block:'center'})})
 </script></html>
+
 
